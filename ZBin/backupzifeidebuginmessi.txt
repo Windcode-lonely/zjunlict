@@ -1,0 +1,25 @@
+// CVector ballVel = pVision->ball().Vel();
+    // CVector ballAcc = (ballVel - lastBallVel) * PARAM::Vision::FRAME_RATE;
+    // lastBallVel = ballVel;
+    // double ballPredictStopTime1 = BallModel::instance()->flatStopTime(pVision->ball().Vel().mod());
+    // // double ballPredictStopTime2 = BallSpeedModel::Instance()->timeForStop(pVision);
+    // static double ballRealStopTime = 0;
+    // static double ballRecordTime = -1;
+    // QDateTime UTC(QDateTime::currentDateTimeUtc());
+    // if(ballVel.mod() > 1000) {
+    //     if(ballRecordTime == -1) ballRecordTime = UTC.toMSecsSinceEpoch();
+    // }
+    // else if(ballVel.mod() < 20) {
+    //     if(ballRecordTime != -1) {
+    //         ballRealStopTime = (UTC.toMSecsSinceEpoch() - ballRecordTime) / 1000.0;
+    //         ballRecordTime = -1;
+    //     }
+    // }
+    // CVector leaderVel = pVision->ourPlayer(getLeaderNum()).RawVel();
+    // double leaderRotVel = pVision->ourPlayer(getLeaderNum()).RawRotVel();
+    // CVector leaderAcc = pVision->ourPlayer(getLeaderNum()).Acc();
+    // static double lastLeaderRotVel = 0;
+    // double leaderRotAcc = (leaderRotVel - lastLeaderRotVel) * PARAM::Vision::FRAME_RATE;
+    // lastLeaderRotVel = leaderRotVel;
+//    GDebugEngine::Instance()->gui_debug_msg(CGeoPoint(-PARAM::Field::PITCH_LENGTH/2+200, PARAM::Field::PITCH_WIDTH/2-2400) * (IS_RIGHT ? -1 : 1), QString("leaderVel: %1 %2 %3 %4").arg(leaderVel.mod(), 6, 'f', 2).arg(leaderVel.x(), 6, 'f', 2).arg(leaderVel.y(), 6, 'f', 2).arg(leaderRotVel, 6, 'f', 2).toLatin1(), COLOR_GREEN);
+//    GDebugEngine::Instance()->gui_debug_msg(CGeoPoint(-PARAM::Field::PITCH_LENGTH/2+200, PARAM::Field::PITCH_WIDTH/2-2600) * (IS_RIGHT ? -1 : 1), QString("leaderAcc: %1 %2 %3 %4").arg(leaderAcc.mod()*1000, 6, 'f', 2).arg(leaderAcc.x()*1000, 6, 'f', 2).arg(leaderAcc.y()*1000, 6, 'f', 2).arg(leaderRotAcc, 6, 'f', 2).toLatin1(), COLOR_GREEN);

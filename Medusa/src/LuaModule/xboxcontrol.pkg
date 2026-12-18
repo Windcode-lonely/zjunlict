@@ -1,0 +1,21 @@
+$#include <string>
+$#include <skill/PlayerTask.h>
+$#include "singleton.h"
+$#include "XBoxControl.h"
+
+class XBoxControl {
+    int wlX(int num);
+    int wlY(int num);
+    int wrX(int num);
+    int wrY(int num);
+    int btL(int num);
+    int btR(int num);
+    int bnA(int num);
+    int bnB(int num);
+    int bnX(int num);
+    int bnY(int num);
+
+    int XBox_num();
+    int XBox_GetFlag(int num);
+    void XBox_SetFlag(int num, int value);
+};

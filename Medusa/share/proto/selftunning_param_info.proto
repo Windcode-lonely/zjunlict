@@ -1,0 +1,14 @@
+syntax="proto2";
+
+message Param{
+	required string name = 1;
+	required float  value = 2;
+	optional float  lowerlimit = 3;
+	optional float  upperlimit = 4;
+}
+
+message paramInfo{
+	repeated Param  param = 1;
+	optional float  score = 2;
+	required string environment = 3;
+}

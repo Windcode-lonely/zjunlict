@@ -1,0 +1,51 @@
+$#include "VisionModule.h"
+$#include "singleton.h"
+$#include "WorldModel.h"
+$#include "runpos.h"
+$#include "messidecisionnew.h"
+
+class CMessiDecisionNew {
+    CMessiDecisionNew();
+    CGeoPoint getTarget();
+    CGeoPoint getDribbleTarget();
+    CGeoPoint goaliePassPos();
+    CGeoPoint getDribbleTarget();
+    CGeoPoint freeKickPos();
+    CGeoPoint getFreeKickFlatPassPos();
+    CGeoPoint getOtherPos(int i);
+    CGeoPoint getFreekickDefPos(int i);
+    CGeoPoint getFinalSelfPassPos();
+    CGeoPoint getLeaderPos();
+    CGeoPoint getReceiverPos();
+    CGeoPoint getLeaderWaitPos();
+    CGeoPoint getMessCenter();
+    CGeoPoint getPickupPos();
+    CGeoPoint getSideChipPos(int i);
+    CGeoPoint getKickOffPos();
+    CGeoPoint getShootTarget();
+    CGeoPoint getLautaroWaitPos();
+    CGeoPoint getSideCounterRunPos();
+    CGeoPoint getMiddlePickupPos();
+    double getPassVel();
+    bool getNeedSubstitute();
+    bool canDirectKick();
+    bool getIsFlat();
+    bool getCanKickNow();
+    bool getCanKick();
+    bool getCanWeakSidePass();
+    bool getCanFlatFree();
+    bool getScreenShootValid();
+    bool canSelfPass();
+    bool freeKickFlatPass();
+    bool kickOffDirect();
+    void showDebug();
+    void reset();
+    void setKeeper(const int& keeper);
+    int getLeaderNum();
+    int getReceiverNum();
+    int getSubstituteNum();
+    int getWorstNum();
+    int getLeaderState();
+    int getMessiState();
+    int getAttackState();
+};

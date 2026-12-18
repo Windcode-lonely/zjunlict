@@ -1,0 +1,10 @@
+mode: 2
+conceded: 0
+success: 1
+comeoutSuccess: 1
+comeoutConcede: 0
+threatenSuccess: 0
+threatenConcede: 0
+zgoalieSuccess: 0
+zgoalieConcede: 0
+nextMode: 2

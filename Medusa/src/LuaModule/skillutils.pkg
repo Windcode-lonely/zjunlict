@@ -1,0 +1,20 @@
+$#include "VisionModule.h"
+$#include <CMmotion.h>
+$#include <iostream>
+$#include "utils.h"
+$#include "singleton.hpp"
+$#include "SkillUtils.h"
+
+class SkillUtils{
+	SkillUtils();
+    ~SkillUtils();
+    int getOurBestPlayer();
+    int getTheirBestPlayer();
+    double getOurInterTime(int);
+    double getTheirInterTime(int);
+    double getOurBestInterTime();
+    double getTheirBestInterTime();
+    int getTheirGoalie();
+    bool isInFlyTime();
+    const string getBallStatus();
+};

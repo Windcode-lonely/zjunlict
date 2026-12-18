@@ -1,0 +1,199 @@
+syntax = "proto3";
+import "zss_cmd_type.proto";
+package ZSS.New;
+
+message Robots_Status{
+    repeated Robot_Status_Sim robots_status = 1;
+}
+enum Team{
+    UNKNOWN = 0;
+    BLUE = 1;
+    YELLOW = 2;
+}
+// use to multicast in LAN
+message Multicast_Status{
+    sint32 ip = 1;
+    string uuid = 2;
+    Team team = 3;
+    int32 robot_id = 4;
+    // battery voltage
+    sint32 battery = 5;
+    // capacitance
+    sint32 capacitance = 6;
+
+    bool vision_valid = 7;
+    sint32 infrared = 8;
+    bool have_imu = 9;
+}
+
+message Robot_Status {
+    int32 robot_id = 1;
+    // infrared sensor with elasped time , positive means infrared is detected
+    sint32 infrared = 2;
+    // elasped time since last kick
+    sint32 flat_kick = 3;
+    // elasped time since last chip
+    sint32 chip_kick = 4;
+    // imu angle
+    sint32 imu_theta_z = 5;
+    // battery voltage
+    sint32 battery = 6;
+    // capacitance
+    sint32 capacitance = 7;
+    // debug odom/motion-limit report from STM32:
+    // poses[0] = max velocity (x,y,w), poses[1] = max acceleration (x,y,w),
+    // poses[2] = max jerk (x,y,w), poses[3] = max deceleration (x,y,0).
+    Odom odom = 8;
+    // wheel encoder value
+    repeated sint32 wheel_encoder = 9;
+    // team
+    Team team = 10;
+    //imu_data    wang lijie add 
+    repeated float imu_data = 11;
+
+    repeated float real_pose = 12;
+    bool have_imu = 13;
+    sint32 imu_omega_z = 14;
+    repeated sint32 wheel_ref = 15;
+}
+
+message Robot_Status_Sim {
+    int32 robot_id = 1;
+    // infrared sensor with elasped time , positive means infrared is detected
+    float infrared = 2; // ms, -1
+    // elasped time since last kick
+    float flat_kick = 3; // max 10000ms
+    // elasped time since last chip
+    float chip_kick = 4; // max 10000ms
+    // imu angle
+    float imu_theta = 5;
+    // battery voltage
+    float battery = 6; // V
+    // capacitance
+    float capacitance = 7; // V
+    // odom of imu
+    Odom odom = 8;
+    // wheel encoder value
+    repeated float wheel_encoder = 9;
+    Team team = 10;
+}
+
+message Robots_Command {
+    repeated Robot_Command command = 1;
+    // delay * 0.1ms
+    optional int32 delay = 2;
+}
+
+message Robot_Command {
+    // The unique ID of the robot, as identified by SSL-Vision.
+    int32 robot_id = 1;
+    enum KickMode {
+        NONE = 0;
+        KICK = 1;
+        CHIP = 2;
+    }
+    KickMode kick_mode = 2;
+    // use for sim / just store for debug
+    // if kick_mode == KICK, power means kick speed m/s
+    // if kick_mode == CHIP, power means chip distance m
+    float desire_power = 3;
+    // use for real robot
+    sint32 kick_discharge_time = 4; // us
+    // dribble PWM -1 ~ 1
+    sint32 dribble_spin = 5;
+    bool need_report = 6;
+    enum CmdType {
+        STOP = 0;
+        CMD_WHEEL = 1;
+        CMD_VEL = 2;
+        CMD_POSE = 3;
+        CMD_CHASE = 4;
+    }
+    CmdType cmd_type = 7;
+    CmdVel cmd_vel = 8;
+    CmdPose cmd_pose = 9;
+    CmdChase cmd_chase = 10;
+    CmdWheel cmd_wheel = 11;
+    enum CommType {
+        DEFAULT = 0;
+        SERIAL = 1;
+        UDP_24L01 = 2;
+        UDP_WIFI = 3;
+    }
+    CommType comm_type = 12;
+    repeated sint32 angle_pid = 13;
+    bool need_change_team = 14;
+    bool need_change_id = 15;
+    Team team_new = 16;
+    int32 id_new = 17;
+    bool isdebug = 18;
+    repeated sint32 wheel_pid = 19;
+    // dribbler velocity command, turns/s * 100
+    sint32 dribble_velocity = 20;
+    // dribbler torque feed-forward command, Nm * 1000
+    sint32 dribble_torque_ff = 21;
+    // x/y axis acceleration limits, m/s^2 * 1000
+    sint32 xy_max_acc_x = 22;
+    sint32 xy_max_acc_y = 23;
+    // x/y axis jerk limits, m/s^3 * 1000
+    sint32 xy_max_jerk_x = 24;
+    sint32 xy_max_jerk_y = 25;
+    // x/y axis deceleration limits, m/s^2 * 1000
+    sint32 xy_max_dec_x = 26;
+    sint32 xy_max_dec_y = 27;
+    // yaw velocity/acceleration/jerk limits, rad/s^n * 1000
+    sint32 yaw_max_vel = 28;
+    sint32 yaw_max_acc = 29;
+    sint32 yaw_max_jerk = 30;
+    // unfiltered vision velocity in robot local frame, mm/s
+    sint32 raw_vision_vel_x = 31;
+    sint32 raw_vision_vel_y = 32;
+    // 1: odometry only, 2: wheel speed + odometry, 3: vision velocity + odometry
+    sint32 vision_source = 33;
+    sint32 dribble_mode = 34;
+}
+
+
+
+message Robot_Command_Mini{
+    enum KickMode {
+        NONE = 0;
+        KICK = 1;
+        CHIP = 2;
+    }
+    KickMode kick_mode = 1;
+    sint32 kick_discharge_time = 2; // us
+}
+
+message Robots_Command_Sim {
+    repeated Robot_Command_Sim command = 1;
+    // delay * 0.1ms
+    optional int32 delay = 2;
+}
+
+message Robot_Command_Sim {
+    // The unique ID of the robot, as identified by SSL-Vision.
+    int32 robot_id = 1;
+    ZSS.New.Robot_Command.KickMode kick_mode = 2;
+    // use for sim / just store for debug
+    // if kick_mode == KICK, power means kick speed m/s
+    // if kick_mode == CHIP, power means chip distance m
+    float desire_power = 3;
+    // use for real robot
+    float kick_discharge_time = 4; // us
+    // dribble PWM -1 ~ 1
+    float dribble_spin = 5;
+    bool need_report = 6;
+    ZSS.New.Robot_Command.CmdType cmd_type = 7;
+    CmdVel_Sim cmd_vel = 8;
+    CmdPose cmd_pose = 9;
+    CmdChase cmd_chase = 10;
+    CmdWheel cmd_wheel = 11;
+    enum CommType {
+        DEFAULT = 0;
+        SERIAL = 1;
+        UDP_24L01 = 2;
+        UDP_WIFI = 3;
+    }
+    CommType comm_type = 12;
+}

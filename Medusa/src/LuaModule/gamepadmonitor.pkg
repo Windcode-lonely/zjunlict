@@ -1,0 +1,10 @@
+$#include "GamepadMonitor.h"
+
+class CGamepadMonitor
+{
+public:
+    explicit CGamepadMonitor();
+
+    int getLeader();
+    int getReceiver();
+};

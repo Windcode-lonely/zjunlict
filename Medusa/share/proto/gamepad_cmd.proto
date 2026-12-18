@@ -1,0 +1,48 @@
+syntax="proto2";
+
+enum Button {
+    ButtonInvalid = -1;
+    ButtonA = 0;
+    ButtonB = 1;
+    ButtonX = 2;
+    ButtonY = 3;
+    ButtonLB = 4;
+    ButtonRB = 5;
+    ButtonLT = 6;
+    ButtonRT = 7;
+    ButtonSelect = 8;
+    ButtonStart = 9;
+    ButtonUp = 10;
+    ButtonDown = 11;
+    ButtonRight = 12;
+    ButtonLeft = 13;
+    ButtonGuide = 14;
+}
+
+enum Axis {
+    AxisInvalid = -1;
+    AxisLeftX = 0;
+    AxisLeftY = 1;
+    AxisRightX = 2;
+    AxisRightY = 3;
+}
+
+message ButtonCmd {
+    required Button button = 1;
+    required bool pressed = 2;
+}
+
+message AxisCmd {
+    required Axis axis = 1;
+    required float value = 2;
+}
+
+message GamepadCmd {
+    required int32 gamepadId = 1;
+    repeated ButtonCmd buttons = 2;
+    repeated AxisCmd axes = 3;
+}
+
+message GamepadsCmd {
+    repeated GamepadCmd gamepadCmd = 1;
+}

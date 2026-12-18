@@ -1,0 +1,18 @@
+$#include <geometry.h>
+$#include <parammanager.h>
+class CBallModel
+{
+public:
+    CBallModel();
+    double flatSlideDist(double startVel);
+    double flatRollDist(double startVel);
+    double flatSlideTime(double startVel);
+    double flatRollTime(double startVel);
+    double flatStopTime(double startVel);
+    const CGeoPoint flatPos(const CGeoPoint currentPos, CVector startVel, double t);
+    double chipToTargetTime(double chipPower, double distToTarget); //chipPower == first jump dist
+    double chipSecondJumpDist(double chipPower);
+ 	double chipJumpTime(double chipPower);
+    double flatPassVel(const CGeoPoint ballPos, const CGeoPoint passPos, const CGeoPoint receiverPos, const CVector receiverVel);
+    double chipPassVel(const CGeoPoint ballPos, const CGeoPoint passPos);
+};
